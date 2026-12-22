@@ -1,295 +1,281 @@
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight,
-  Globe,
-  Smartphone,
-  Layers,
-  Briefcase,
-  ShieldCheck,
-  CheckCircle2,
-  Sparkles,
-  Zap,
-  TrendingUp,
-  Code2,
-  Cpu,
-  Users
+  ArrowRight, Globe, Smartphone, Layers, Briefcase, ShieldCheck, CheckCircle2, Sparkles,
+  Cpu, Users, MapPin, Bike, Package, Bus, Siren, Lock, Workflow, Star,
 } from 'lucide-react'
 import FounderCard from '../components/FounderCard'
+import {
+  ReseauAnime, Etiquette, TitreSection, BoutonPrincipal, BoutonSecondaire, BandeauAppel, Compteur,
+} from '../components/ui'
+import logoNuDemm from '../assets/nudemm-logo-blanc.png'
 
-export default function Home() {
-  const services = [
-    {
-      icon: Globe,
-      title: 'Développement Web',
-      description: 'Applications web modernes, plateformes réactives et portails haute performance conçus avec les dernières technologies.',
-      tag: 'Front & Back',
-      badgeClass: 'bg-amber-500/10 text-amber-600 border-amber-500/30'
-    },
-    {
-      icon: Smartphone,
-      title: 'Applications Mobiles',
-      description: 'Apps iOS & Android fluides, intuitives et sécurisées, adaptées aux réalités des marchés africains et internationaux.',
-      tag: 'iOS & Android',
-      badgeClass: 'bg-teal-500/10 text-teal-600 border-teal-500/30'
-    },
-    {
-      icon: Layers,
-      title: 'Solutions SaaS',
-      description: 'Conception et déploiement de logiciels en tant que service évolutifs, multilocataires et prêts pour la mise à l\'échelle.',
-      tag: 'Scalable SaaS',
-      badgeClass: 'bg-amber-500/10 text-amber-600 border-amber-500/30'
-    },
-    {
-      icon: Briefcase,
-      title: 'Solutions Métier',
-      description: 'Outils de gestion sur-mesure (ERP, CRM, Systèmes de paiement, automatisation) adaptés à vos processus d\'entreprise.',
-      tag: 'Sur-Mesure',
-      badgeClass: 'bg-teal-500/10 text-teal-600 border-teal-500/30'
-    },
-    {
-      icon: ShieldCheck,
-      title: 'Conseil & Sécurité SI',
-      description: 'Audit de sécurité des SI, architecture cloud résiliente et accompagnement stratégique pour sécuriser votre système d\'information.',
-      tag: 'Sécurité SI',
-      badgeClass: 'bg-blue-500/10 text-blue-600 border-blue-500/30'
-    }
-  ]
+const services = [
+  { icon: Smartphone, title: 'Applications mobiles', tag: 'iOS & Android', large: true,
+    description: 'Apps Flutter fluides et sécurisées, pensées pour les réalités africaines : réseau instable, Mobile Money, géolocalisation, notifications et suivi en direct.' },
+  { icon: Globe, title: 'Développement web', tag: 'Front & Back',
+    description: 'Sites, portails et applications web modernes, rapides et bien référencés.' },
+  { icon: Layers, title: 'Plateformes SaaS', tag: 'Multi-entreprises',
+    description: 'Logiciels par abonnement, multi-entreprises et prêts à grandir.' },
+  { icon: Briefcase, title: 'Logiciels métier', tag: 'Sur mesure',
+    description: 'ERP, CRM, paiements et automatisation adaptés à vos processus.' },
+  { icon: ShieldCheck, title: 'Conseil & sécurité SI', tag: 'Audit',
+    description: 'Audit de sécurité, contrôle des accès et architecture cloud résiliente.' },
+]
 
-  const metrics = [
-    { value: '100%', label: 'Sur-mesure & Sécurisé' },
-    { value: '5+', label: 'Piliers d\'Expertise' },
-    { value: '99.9%', label: 'Haute Disponibilité' },
-    { value: '24/7', label: 'Support & Supervision' }
-  ]
+const pile = ['Flutter', 'Dart', 'Spring Boot', 'Java', 'React', 'TypeScript', 'PostgreSQL', 'Firebase', 'Google Maps', 'Tailwind CSS', 'Vite', 'Docker', 'Render', 'Node.js', 'Wave · Orange Money', 'Git']
 
+const etapes = [
+  { n: '01', t: 'Cadrage', d: 'Besoins, règles métier et feuille de route.' },
+  { n: '02', t: 'Design & architecture', d: 'Écrans, base de données, choix techniques.' },
+  { n: '03', t: 'Développement', d: 'Sprints courts et démonstrations régulières.' },
+  { n: '04', t: 'Tests & mise en ligne', d: 'Tests automatisés, publication sur les stores.' },
+  { n: '05', t: 'Suivi', d: 'Maintenance, sécurité et nouvelles fonctions.' },
+]
+
+function TelephoneNuDemm() {
   return (
-    <div className="space-y-0">
-
-      {/* Hero Section (Dark) */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-24 lg:pb-32 bg-slate-950 african-pattern-dark">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-amber-500/15 rounded-full blur-[120px] pointer-events-none"></div>
-        <div className="absolute top-1/3 right-10 w-[200px] sm:w-[350px] h-[200px] sm:h-[350px] bg-teal-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-4xl mx-auto space-y-6 sm:space-y-8">
-
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 text-xs sm:text-sm font-medium shadow-xl">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <span>PndTech • Studio d'Ingénierie & Éditeur de Logiciels</span>
+    <div className="relative mx-auto w-[260px] sm:w-[290px]">
+      <div className="absolute -inset-10 bg-[#7B2FBE]/40 blur-[80px] rounded-full" />
+      <div className="relative rounded-[2.6rem] p-2.5 bg-gradient-to-b from-slate-600 to-slate-800 shadow-2xl flotte">
+        <div className="rounded-[2.1rem] overflow-hidden bg-[#F4EFFA] aspect-[9/19] relative">
+          {/* Carte stylisée */}
+          <svg viewBox="0 0 270 400" className="absolute inset-0 w-full h-full" aria-hidden="true">
+            <rect width="270" height="400" fill="#EEE8F6" />
+            <path d="M-10 120 L280 90 M-10 260 L280 300 M60 -10 L90 410 M190 -10 L170 410 M-10 190 L280 200" stroke="#fff" strokeWidth="14" />
+            <path d="M-10 120 L280 90 M-10 260 L280 300 M60 -10 L90 410 M190 -10 L170 410 M-10 190 L280 200" stroke="#E2D8F0" strokeWidth="2" />
+            <rect x="105" y="215" width="50" height="34" rx="6" fill="#D6F5E5" />
+            <rect x="20" y="20" width="30" height="40" rx="6" fill="#DDE7FB" />
+            <path id="trajet-nd" d="M78 330 C 90 260, 120 230, 160 200 S 200 120, 182 70" fill="none" stroke="#4B0082" strokeWidth="5" strokeLinecap="round" strokeDasharray="1 0" />
+            <circle cx="78" cy="330" r="8" fill="#4B0082" /><circle cx="78" cy="330" r="3.5" fill="#fff" />
+            <circle cx="182" cy="70" r="9" fill="#FF8A1F" /><circle cx="182" cy="70" r="3.5" fill="#fff" />
+            <g>
+              <circle r="7" fill="#FFC93C" stroke="#4B0082" strokeWidth="2.5" />
+              <animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#trajet-nd" /></animateMotion>
+            </g>
+          </svg>
+          <div className="absolute top-3 left-3 right-3 rounded-2xl bg-white/95 shadow px-3 py-2.5 text-[11px] text-slate-700">
+            <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#4B0082]" />Plateau, Dakar</div>
+            <div className="flex items-center gap-2 mt-1.5"><span className="w-2 h-2 rounded-full bg-soleil" />Aéroport AIBD</div>
+          </div>
+          <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-white shadow-lg p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[12px] font-bold text-[#160829]">Chauffeur en route</span>
+              <span className="text-[11px] font-semibold text-[#4B0082]">4 min</span>
             </div>
-
-            <h1 className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-heading leading-[1.15] text-white">
-              Construisons les <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-300">solutions numériques</span> de demain.
-            </h1>
-
-            <p className="text-base sm:text-xl text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed">
-              De l'idée à la production, PndTech conçoit des applications web, mobiles et logiciels métier haute performance, façonnés avec rigueur et sécurité.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold text-base hover:from-amber-400 hover:to-orange-500 transition-all shadow-lg shadow-orange-500/25 flex items-center justify-center gap-3"
-              >
-                <span>Lancer votre projet</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <Link
-                to="/services"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-200 font-semibold text-base hover:bg-slate-800 hover:text-white transition-all flex items-center justify-center gap-2"
-              >
-                <span>Découvrir nos services</span>
-              </Link>
-            </div>
-
-            <div className="pt-10 sm:pt-14 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 border-t border-slate-800/80">
-              {metrics.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-amber-400 font-heading">
-                    {item.value}
-                  </div>
-                  <div className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
-                    {item.label}
-                  </div>
-                </div>
+            <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#4B0082] to-[#AB71AD]" /></div>
+            <div className="flex gap-1.5">
+              {['Course', 'Livraison', 'Bus'].map((s) => (
+                <span key={s} className="flex-1 text-center text-[10px] font-semibold py-1 rounded-lg bg-[#F1E8FA] text-[#4B0082]">{s}</span>
               ))}
             </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute -left-10 top-24 vitre rounded-2xl px-3 py-2 text-xs text-white flex items-center gap-2 flotte-lent">
+        <Siren className="w-4 h-4 text-red-400" /> Bouton SOS
+      </div>
+      <div className="absolute -right-8 bottom-32 vitre rounded-2xl px-3 py-2 text-xs text-white flex items-center gap-2 flotte">
+        <Lock className="w-4 h-4 text-menthe" /> Suivi écran verrouillé
+      </div>
+    </div>
+  )
+}
 
+export default function Home() {
+  return (
+    <div>
+      {/* ───────── Héros ───────── */}
+      <section className="relative overflow-hidden -mt-20 pt-36 pb-24 lg:pt-44 lg:pb-32">
+        <ReseauAnime />
+        <div className="absolute inset-0 grille-plan pointer-events-none" />
+        <div className="absolute -top-32 left-[10%] w-[560px] h-[560px] rounded-full bg-soleil/20 blur-[140px] pointer-events-none" />
+        <div className="absolute top-20 right-[-10%] w-[520px] h-[520px] rounded-full bg-bleu/20 blur-[140px] pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
+            <div className="revele"><Etiquette icone={Sparkles}>Studio d'ingénierie & éditeur de logiciels · Dakar</Etiquette></div>
+            <h1 className="revele text-[2.6rem] leading-[1.02] sm:text-7xl lg:text-[5.4rem] font-extrabold text-white">
+              Construisons les <span className="texte-soleil">solutions numériques</span> de demain.
+            </h1>
+            <p className="revele text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              De l'idée à la production, PndTech conçoit des applications web et mobiles, des plateformes SaaS et des logiciels métier fiables et sécurisés, faits au Sénégal pour l'Afrique et le monde.
+            </p>
+            <div className="revele flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+              <BoutonPrincipal to="/contact">Lancer votre projet</BoutonPrincipal>
+              <BoutonSecondaire to="/projects">Voir nos réalisations</BoutonSecondaire>
+            </div>
+            <div className="revele flex flex-wrap items-center gap-x-6 gap-y-2 justify-center lg:justify-start text-sm text-slate-400">
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-menthe" />Apps publiées sur Play Store & App Store</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-menthe" />Sécurité dès la conception</span>
+            </div>
+          </div>
+
+          {/* Fenêtre de code */}
+          <div className="lg:col-span-5 revele">
+            <div className="relative">
+              <div className="absolute -inset-4 bg-gradient-to-tr from-soleil/30 to-bleu/30 blur-3xl rounded-[2rem]" />
+              <div className="relative rounded-3xl bg-encre/90 border border-white/10 shadow-2xl overflow-hidden">
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03]">
+                  <div className="flex gap-2">
+                    <span className="w-3 h-3 rounded-full bg-red-400/80" /><span className="w-3 h-3 rounded-full bg-ambre/80" /><span className="w-3 h-3 rounded-full bg-emerald-400/80" />
+                  </div>
+                  <span className="text-xs font-mono text-slate-500">pndtech.ts</span>
+                </div>
+                <pre className="p-5 sm:p-6 pb-12 sm:pb-14 text-[12.5px] sm:text-[13px] leading-7 font-mono text-slate-300 overflow-x-auto"><code>
+<span className="text-purple-400">const</span> <span className="text-ambre">pndtech</span> = {'{'}{'\n'}
+{'  '}fondateur: <span className="text-amber-200">"Papa Ngorba DIA"</span>,{'\n'}
+{'  '}ville: <span className="text-amber-200">"Dakar"</span>,{'\n'}
+{'  '}expertise: [<span className="text-emerald-300">"Génie logiciel"</span>, <span className="text-emerald-300">"Sécurité SI"</span>],{'\n'}
+{'  '}pile: [<span className="text-sky-300">"Flutter"</span>, <span className="text-sky-300">"Spring Boot"</span>, <span className="text-sky-300">"React"</span>],{'\n'}
+{'  '}produits: [<span className="text-amber-200">"Ñu Demm"</span>, <span className="text-amber-200">"Sénégal Immo"</span>],{'\n'}
+{'  '}securiteDabord: <span className="text-purple-400">true</span>,{'\n'}
+{'}'}{'\n'}
+<span className="text-slate-500">// prêt pour votre projet</span><span className="curseur text-ambre">▍</span>
+                </code></pre>
+              </div>
+              <div className="absolute -bottom-6 -left-4 sm:-left-8 vitre rounded-2xl px-4 py-3 flex items-center gap-3 flotte">
+                <span className="w-9 h-9 rounded-xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center"><ShieldCheck className="w-5 h-5" /></span>
+                <span className="text-xs"><b className="block text-white text-sm">Tests réussis</b><span className="text-slate-400">avant chaque mise en ligne</span></span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Services Grid Section (Clair / Lumineux) */}
-      <section className="bg-white text-slate-900 py-16 sm:py-24 border-y border-slate-200 african-pattern-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 font-semibold text-xs uppercase tracking-widest font-mono border border-amber-500/20">
-              <Cpu className="w-4 h-4" />
-              <span>Nos Domaines d'Action</span>
+      {/* ───────── Technologies qui défilent ───────── */}
+      <section className="border-y border-white/10 bg-encre/60 py-5 overflow-hidden" aria-label="Technologies utilisées">
+        <div className="flex w-max defile">
+          {[...pile, ...pile].map((t, i) => (
+            <span key={i} className="mx-3 flex items-center gap-3 text-slate-400 font-mono text-sm whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rotate-45 bg-soleil/70" />{t}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── Chiffres ───────── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {[
+            { v: 2, s: '', l: 'apps mobiles publiées', d: 'Ñu Demm et Ñu Demm Pro' },
+            { v: 14, s: '', l: 'régions couvertes', d: 'par la plateforme Ñu Demm' },
+            { v: 1300, s: '+', l: 'tests automatisés', d: 'sur les apps et le serveur' },
+            { v: 5, s: '', l: 'produits SaaS', d: 'conçus par PndTech' },
+          ].map((c, i) => (
+            <div key={i} className="revele vitre rounded-3xl p-5 sm:p-7" style={{ transitionDelay: `${i * 80}ms` }}>
+              <div className="text-4xl sm:text-5xl font-extrabold font-heading texte-soleil"><Compteur valeur={c.v} suffixe={c.s} /></div>
+              <div className="mt-2 text-white font-semibold text-sm sm:text-base">{c.l}</div>
+              <div className="text-slate-500 text-xs sm:text-sm">{c.d}</div>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 font-heading">
-              Une expertise complète pour transformer vos ambitions
-            </h2>
-            <p className="text-slate-600 text-base sm:text-lg">
-              Nous combinons maîtrise technique moderne, architecture résiliente et sécurité renforcée.
-            </p>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {services.map((srv, idx) => {
-              const IconComp = srv.icon
+      {/* ───────── Services (grille bento, fond clair tissé) ───────── */}
+      <section className="motif-tisse text-nuit py-20 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TitreSection clair etiquette="Nos domaines d'action" icone={Cpu}
+            titre={<>Une expertise complète pour <span className="texte-soleil">transformer vos ambitions</span></>}
+            texte="Maîtrise technique moderne, architecture résiliente et sécurité renforcée, de la première maquette au suivi en production." />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {services.map((s, i) => {
+              const Icone = s.icon
               return (
-                <div
-                  key={idx}
-                  className="group relative p-8 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                        <IconComp className="w-6 h-6" />
-                      </div>
-                      <span className={`text-xs font-mono font-medium px-2.5 py-1 rounded-full border ${srv.badgeClass}`}>
-                        {srv.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 font-heading group-hover:text-amber-600 transition-colors">
-                      {srv.title}
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      {srv.description}
-                    </p>
+                <Link to="/services" key={s.title}
+                  className={`revele group relative overflow-hidden rounded-3xl bg-white border border-slate-200 p-7 sm:p-8 hover:shadow-[0_24px_60px_-20px_rgba(7,11,26,0.25)] hover:-translate-y-1 transition-all ${s.large ? 'md:col-span-2' : ''}`}
+                  style={{ transitionDelay: `${i * 60}ms` }}>
+                  <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-soleil/10 group-hover:bg-soleil/20 transition-colors" />
+                  <div className="relative flex items-start justify-between">
+                    <span className="w-14 h-14 rounded-2xl bg-nuit text-ambre flex items-center justify-center group-hover:bg-soleil group-hover:text-nuit transition-colors">
+                      <Icone className="w-7 h-7" />
+                    </span>
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-full border border-slate-200 text-slate-500">{s.tag}</span>
                   </div>
-
-                  <div className="pt-6 mt-6 border-t border-slate-200 flex items-center justify-between">
-                    <Link
-                      to="/services"
-                      className="text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                    >
-                      <span>En savoir plus</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
+                  <h3 className="relative mt-6 text-2xl font-bold">{s.title}</h3>
+                  <p className="relative mt-2 text-slate-600 leading-relaxed max-w-xl">{s.description}</p>
+                  <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
+                    En savoir plus <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
               )
             })}
           </div>
         </div>
       </section>
 
-      {/* Brand Identity / Vision Banner (Sombre) */}
-      <section className="bg-slate-950 text-white py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl bg-slate-900 border border-slate-800 p-8 sm:p-12 lg:p-16 overflow-hidden">
-            <div className="absolute right-0 top-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-mono">
-                  <Code2 className="w-3.5 h-3.5" />
-                  <span>L'ADN PndTech</span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-heading leading-tight">
-                  Ancré dans l'innovation, pensé pour le monde
-                </h2>
-                <p className="text-slate-300 text-base leading-relaxed">
-                  PndTech incarne la rencontre entre l'agilité technologique globale, la sécurité des données et les besoins concrets des entreprises africaines et internationales.
-                </p>
-
-                <ul className="space-y-3">
-                  <li className="flex items-center gap-3 text-slate-300 text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" />
-                    <span>Savoir-faire logiciel de niveau ingénieur</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-slate-300 text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0" />
-                    <span>Architecture cloud sécurisée & conformité des SI</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-slate-300 text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" />
-                    <span>Accompagnement de A à Z (Cadrage, Design, Code, Déploiement)</span>
-                  </li>
-                </ul>
-
-                <div className="pt-2">
-                  <Link
-                    to="/about"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-semibold text-sm hover:bg-slate-700 transition-colors"
-                  >
-                    <span>Découvrir notre vision</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="relative">
-                <div className="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4 shadow-2xl">
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-                      <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
-                      <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-                    </div>
-                    <span className="text-xs font-mono text-slate-500">pndtech-core.ts</span>
-                  </div>
-                  <div className="font-mono text-xs text-slate-300 space-y-2 leading-relaxed">
-                    <p className="text-amber-400"><span className="text-purple-400">const</span> PndTechCore = &#123;</p>
-                    <p className="pl-4 text-slate-300">founder: <span className="text-amber-300">"Papa Ngorba DIA"</span>,</p>
-                    <p className="pl-4 text-slate-300">expertise: <span className="text-emerald-400">"Génie Logiciel & Sécurité SI"</span>,</p>
-                    <p className="pl-4 text-slate-300">quality: <span className="text-amber-300">"Uncompromised"</span>,</p>
-                    <p className="pl-4 text-slate-300">stack: [<span className="text-teal-300">"React"</span>, <span className="text-teal-300">"Flutter"</span>, <span className="text-teal-300">"Node.js"</span>, <span className="text-teal-300">"Security"</span>],</p>
-                    <p className="pl-4 text-slate-300">securityFirst: <span className="text-purple-400">true</span>,</p>
-                    <p className="text-amber-400">&#125;</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Founder Section (Douceur / Lumineux) */}
-      <section className="bg-slate-50 text-slate-900 py-16 sm:py-24 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-600 font-mono text-xs font-semibold uppercase border border-amber-500/20">
-              <Users className="w-3.5 h-3.5" />
-              <span>Fondateur PNDTech</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
-              À la tête de la vision
+      {/* ───────── Produit phare : Ñu Demm ───────── */}
+      <section className="relative overflow-hidden py-20 sm:py-28 bg-gradient-to-b from-[#160829] to-nuit">
+        <div className="absolute inset-0 grille-plan opacity-70 pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="space-y-7 revele">
+            <Etiquette icone={Star}>Produit phare PndTech</Etiquette>
+            <img src={logoNuDemm} alt="Ñu Demm" className="h-14 sm:h-16 w-auto" />
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+              Se déplacer, livrer et voyager <span className="text-[#C79BE0]">partout au Sénégal.</span>
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base">
-              Un engagement fort pour propulser l'innovation numérique et la sécurité des SI.
+            <p className="text-slate-300 text-lg leading-relaxed">
+              Une app client, une app chauffeur (Ñu Demm Pro), un back-office web et une API, entièrement conçus par PndTech. Le client propose son prix, les chauffeurs font leurs offres, et le trajet se suit en direct.
             </p>
-          </div>
-
-          <FounderCard variant="light" />
-        </div>
-      </section>
-
-      {/* CTA Final (Sombre) */}
-      <section className="bg-slate-950 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/30 space-y-6 shadow-2xl">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-heading">
-              Vous avez un projet ou besoin d'un audit de sécurité ?
-            </h2>
-            <p className="text-slate-300 text-base max-w-xl mx-auto">
-              Discutons ensemble de vos enjeux. Nous évaluons gratuitement votre projet et vous proposons un plan d'action technique sur-mesure.
-            </p>
-            <div>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold text-base hover:from-amber-400 hover:to-orange-500 transition-all shadow-xl shadow-orange-500/20"
-              >
-                <span>Demander une étude gratuite</span>
-                <ArrowRight className="w-5 h-5" />
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                [MapPin, 'Courses voiture & Taxi-Bokko'], [Bike, 'Moto-taxi Jakarta'],
+                [Package, 'Livraison & cargo'], [Bus, 'Bus et trajets interurbains'],
+                [Siren, 'SOS & lien de suivi'], [Users, 'Assistant vocal en wolof'],
+              ].map(([Ic, t]) => (
+                <div key={t} className="flex items-center gap-2.5 text-sm text-slate-200">
+                  <span className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#C79BE0]"><Ic className="w-4 h-4" /></span>{t}
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a href="https://play.google.com/store/apps/details?id=com.pndtech.frontend_nu_demm_client" target="_blank" rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#160829] font-bold text-sm hover:-translate-y-0.5 transition-all">
+                Google Play <ArrowRight className="w-4 h-4" />
+              </a>
+              <a href="https://apps.apple.com/sn/app/id6832603337" target="_blank" rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-white font-bold text-sm hover:bg-white/10 transition-all">
+                App Store <ArrowRight className="w-4 h-4" />
+              </a>
+              <Link to="/projects" className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-[#C79BE0] font-semibold text-sm hover:underline">
+                Fiche du projet
               </Link>
             </div>
           </div>
+          <div className="revele"><TelephoneNuDemm /></div>
         </div>
       </section>
 
+      {/* ───────── Méthode ───────── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <TitreSection etiquette="Notre méthode" icone={Workflow}
+          titre={<>De l'idée à la production, <span className="texte-bleu">sans mauvaise surprise</span></>}
+          texte="Une démarche claire et partagée, avec des jalons visibles à chaque étape." />
+        <ol className="relative grid grid-cols-1 md:grid-cols-5 gap-5">
+          <div className="hidden md:block absolute top-7 left-[10%] right-[10%] h-px bg-gradient-to-r from-soleil via-bleu to-menthe opacity-50" />
+          {etapes.map((e, i) => (
+            <li key={e.n} className="revele relative text-center md:px-2" style={{ transitionDelay: `${i * 90}ms` }}>
+              <span className="relative z-10 mx-auto w-14 h-14 rounded-2xl bg-encre border border-white/15 flex items-center justify-center font-mono font-bold text-ambre">{e.n}</span>
+              <h3 className="mt-4 text-lg font-bold text-white">{e.t}</h3>
+              <p className="mt-1 text-sm text-slate-400">{e.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ───────── Fondateur ───────── */}
+      <section className="relative py-20 sm:py-28 border-t border-white/10">
+        <div className="absolute left-1/2 top-1/3 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-soleil/10 blur-[130px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TitreSection etiquette="Fondateur PndTech" icone={Users} titre="À la tête de la vision"
+            texte="Un engagement fort pour propulser l'innovation numérique et la sécurité des SI." />
+          <FounderCard variant="large" />
+        </div>
+      </section>
+
+      <BandeauAppel
+        titre="Vous avez un projet ou besoin d'un audit de sécurité ?"
+        texte="Discutons de vos enjeux. Nous évaluons gratuitement votre projet et vous proposons un plan d'action technique sur mesure." />
     </div>
   )
 }

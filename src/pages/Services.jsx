@@ -1,223 +1,117 @@
 import { Link } from 'react-router-dom'
-import {
-  Globe,
-  Smartphone,
-  Layers,
-  Briefcase,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
-  Cpu,
-  Workflow,
-  Sparkles
-} from 'lucide-react'
+import { Globe, Smartphone, Layers, Briefcase, ShieldCheck, CheckCircle2, ArrowRight, Cpu, Workflow, BadgeCheck } from 'lucide-react'
+import { EnTetePage, TitreSection, BandeauAppel } from '../components/ui'
+
+const services = [
+  { id: 'web', court: 'Web', icon: Globe, couleur: 'from-ambre to-soleil',
+    title: 'Développement web & portails', subtitle: 'Applications web sur mesure, rapides et sécurisées',
+    description: 'Plateformes web modernes bâties sur des architectures solides (React, TypeScript, Spring Boot, Node.js) : portail client, back-office, site vitrine ou application métier.',
+    features: ['Applications web réactives (SPA)', 'Back-offices avec rôles et droits d’accès', 'API REST performantes et documentées', 'Référencement technique et vitesse d’affichage'] },
+  { id: 'mobile', court: 'Mobile', icon: Smartphone, couleur: 'from-bleu to-menthe',
+    title: 'Applications mobiles iOS & Android', subtitle: 'Des expériences mobiles fluides, même avec un réseau faible',
+    description: 'Applications Flutter performantes, publiées sur le Play Store et l’App Store. Vos utilisateurs gardent une expérience fluide même quand la connexion est instable.',
+    features: ['Flutter : une base de code, deux plateformes', 'Paiement Wave, Orange Money et cartes', 'Notifications push, géolocalisation, suivi en direct', 'Publication et mises à jour sur les stores'] },
+  { id: 'saas', court: 'SaaS', icon: Layers, couleur: 'from-[#FF5E3A] to-ambre',
+    title: 'Solutions & produits SaaS', subtitle: 'Des logiciels par abonnement prêts à grandir',
+    description: 'Du prototype à la plateforme multi-entreprises complète : abonnements, sécurité des données et montée en charge du serveur sont pris en charge.',
+    features: ['Architecture multi-entreprises sécurisée', 'Abonnements et facturation automatisés', 'Tableaux de bord en temps réel', 'Protection des données personnelles'] },
+  { id: 'business', court: 'Logiciels métier', icon: Briefcase, couleur: 'from-menthe to-bleu',
+    title: 'Logiciels métier sur mesure', subtitle: 'La digitalisation de vos processus internes',
+    description: 'Outils de gestion (ERP léger, CRM, stocks, facturation, automatisation) conçus pour suivre exactement vos règles métier.',
+    features: ['Numérisation des flux et formulaires', 'Gestion des rôles et des accès', 'Connexion à vos outils existants (API, Excel)', 'Rapports et exports automatiques (PDF, Excel)'] },
+  { id: 'consulting', court: 'Conseil & audit', icon: ShieldCheck, couleur: 'from-ambre to-bleu',
+    title: 'Conseil informatique & audit', subtitle: 'Accompagnement stratégique et sécurité des SI',
+    description: 'Nous aidons dirigeants et équipes techniques à faire les bons choix d’architecture, à auditer l’existant et à sécuriser leurs infrastructures.',
+    features: ['Audit de code, de sécurité et de performances', 'Architecture cloud (Docker, CI/CD, hébergement)', 'Choix de la pile technique et cadrage', 'Formation et transfert de compétences'] },
+]
+
+const standard = [
+  ['Qualité du code', 'Code propre & tests automatisés'],
+  ['Sécurité', 'Chiffrement, HTTPS, contrôle des accès'],
+  ['Compatibilité', 'Mobile, tablette et ordinateur'],
+  ['Garantie', 'Support & corrections inclus'],
+]
+
+const etapes = [
+  { num: '01', title: 'Cadrage & analyse', desc: 'Analyse de vos besoins, spécifications et feuille de route.' },
+  { num: '02', title: 'UI/UX & architecture', desc: 'Maquettes des écrans, base de données et choix techniques.' },
+  { num: '03', title: 'Développement agile', desc: 'Sprints réguliers et démonstrations pour valider chaque fonction.' },
+  { num: '04', title: 'Recette & déploiement', desc: 'Tests automatisés, mise en ligne sécurisée et recette finale.' },
+  { num: '05', title: 'Support & évolution', desc: 'Maintenance, corrections et nouvelles fonctionnalités.' },
+]
 
 export default function Services() {
-  const serviceList = [
-    {
-      id: 'web',
-      icon: Globe,
-      title: 'Développement Web & Portails',
-      subtitle: 'Applications web sur-mesure, rapides et sécurisées',
-      description: 'Nous concevons des plateformes web modernes bâties sur des architectures solides (React, Next.js, Node.js). Que ce soit un portail client, une plateforme e-commerce complexe ou une application métier web.',
-      features: [
-        'Single Page Applications (SPA) & Server Side Rendering (SSR)',
-        'Interfaces utilisateur fluides et ultra-réactives',
-        'APIs REST / GraphQL performantes',
-        'Optimisation SEO technique et vitesse d\'affichage'
-      ]
-    },
-    {
-      id: 'mobile',
-      icon: Smartphone,
-      title: 'Applications Mobiles iOS & Android',
-      subtitle: 'Des expériences mobiles fluides et engagées',
-      description: 'Développement d\'applications mobiles hybrides et natives performantes. Vos utilisateurs bénéficient d\'une expérience fluide, même en cas de connexion internet instable.',
-      features: [
-        'Développement Flutter / React Native haut rendement',
-        'Mode hors-ligne (Offline-first) et synchronisation',
-        'Intégration Mobile Money (Wave, Orange Money, Free Money, Stripe)',
-        'Push notifications & Géolocalisation'
-      ]
-    },
-    {
-      id: 'saas',
-      icon: Layers,
-      title: 'Solutions & Produits SaaS',
-      subtitle: 'Logiciels en tant que service prêts pour l\'échelle',
-      description: 'Du prototype à la plateforme SaaS multilocataire complète. Nous prenons en charge la gestion des abonnements, la sécurité des données et la scalabilité des serveurs.',
-      features: [
-        'Architecture Multi-tenant sécurisée',
-        'Système de facturation et d\'abonnements automatisé',
-        'Tableaux de bord analytiques en temps réel',
-        'Conformité et protection des données'
-      ]
-    },
-    {
-      id: 'business',
-      icon: Briefcase,
-      title: 'Solutions Métier & Logiciels Sur-Mesure',
-      subtitle: 'Digitalisation personnalisée de vos processus internes',
-      description: 'Des outils de gestion d\'entreprise (ERP léger, CRM, gestion de stocks, automatisation de facturation) conçus spécifiquement pour répondre à vos règles métier.',
-      features: [
-        'Numérisation des flux de travail et formulaires',
-        'Gestion des droits, rôles et accès utilisateurs',
-        'Intégration avec vos outils existants (API, Excel, Legacy)',
-        'Rapports et exports automatiques (PDF, Excel)'
-      ]
-    },
-    {
-      id: 'consulting',
-      icon: ShieldCheck,
-      title: 'Conseil Informatique & Audit Tech',
-      subtitle: 'Accompagnement stratégique et optimisation IT',
-      description: 'Nous aidons les dirigeants et équipes techniques à faire les meilleurs choix d\'architecture, à auditer le code existant et à sécuriser leurs infrastructures.',
-      features: [
-        'Audit de code, de sécurité et de performances',
-        'Architecture Cloud (AWS, VPS, Docker, CI/CD)',
-        'Aide au choix de stack technique et cadrage de projet',
-        'Formation et transfert de compétences'
-      ]
-    }
-  ]
-
-  const processSteps = [
-    { num: '01', title: 'Cadrage & Analyse', desc: 'Analyse approfondie de vos besoins, spécifications techniques et définition de la feuille de route.' },
-    { num: '02', title: 'UI/UX & Architecture', desc: 'Prototypage des écrans, conception de la base de données et choix de la stack.' },
-    { num: '03', title: 'Développement Agile', desc: 'Sprints réguliers avec démonstrations hebdomadaires pour valider chaque fonctionnalité.' },
-    { num: '04', title: 'Déploiement & Recette', desc: 'Tests automatisés, déploiement sur serveurs sécurisés et recette finale.' },
-    { num: '05', title: 'Support & Évolution', desc: 'Maintenance préventive, corrections et ajouts de nouvelles fonctionnalités.' }
-  ]
-
   return (
-    <div className="space-y-24 pb-20 pt-10">
-
-      {/* Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-medium">
-            <Cpu className="w-4 h-4" />
-            <span>Nos Services & Solutions</span>
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-white font-heading tracking-tight">
-            Des expertises pointues pour chaque étape de votre croissance.
-          </h1>
-          <p className="text-slate-300 text-lg leading-relaxed">
-            Nous transformons vos défis métiers en logiciels robustes, élégants et faciles à utiliser.
-          </p>
+    <div>
+      <EnTetePage etiquette="Nos services & solutions" icone={Cpu}
+        titre={<>Des expertises pointues pour <span className="texte-soleil">chaque étape</span> de votre croissance.</>}
+        texte="Nous transformons vos défis métier en logiciels robustes, élégants et faciles à utiliser.">
+        <div className="revele flex flex-wrap justify-center gap-2 pt-2">
+          {services.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-soleil/50 transition-colors">{s.court}</a>
+          ))}
         </div>
-      </section>
+      </EnTetePage>
 
-      {/* Services List */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {serviceList.map((srv, idx) => {
-          const Icon = srv.icon
-          const isEven = idx % 2 === 0
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28 space-y-8">
+        {services.map((s, i) => {
+          const Icone = s.icon
           return (
-            <div
-              key={srv.id}
-              className={`p-8 sm:p-12 rounded-3xl bg-slate-900 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
-                isEven ? '' : 'lg:flex-row-reverse'
-              }`}
-            >
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-mono text-amber-400 uppercase tracking-widest">
-                    Service 0{idx + 1}
-                  </span>
+            <article id={s.id} key={s.id} className="revele vitre carte-lumiere scroll-mt-28 rounded-[2rem] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className={`lg:col-span-7 space-y-6 ${i % 2 ? 'lg:order-2' : ''}`}>
+                <div className="flex items-center gap-4">
+                  <span className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.couleur} text-nuit flex items-center justify-center shadow-lg`}><Icone className="w-7 h-7" /></span>
+                  <span className="text-xs font-mono text-ambre uppercase tracking-widest">Service 0{i + 1}</span>
                 </div>
-
                 <div className="space-y-2">
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
-                    {srv.title}
-                  </h2>
-                  <p className="text-amber-400 font-medium text-sm sm:text-base">
-                    {srv.subtitle}
-                  </p>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold text-white">{s.title}</h2>
+                  <p className="text-ambre font-medium">{s.subtitle}</p>
                 </div>
-
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  {srv.description}
-                </p>
-
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  {srv.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                      <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
+                <p className="text-slate-300 leading-relaxed">{s.description}</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {s.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-sm text-slate-300"><CheckCircle2 className="w-4.5 h-4.5 text-menthe shrink-0 mt-0.5" />{f}</li>
                   ))}
                 </ul>
-
-                <div className="pt-4">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300"
-                  >
-                    <span>Demander un devis pour ce service</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                <Link to="/contact" className="inline-flex items-center gap-2 text-sm font-bold text-ambre hover:gap-3 transition-all">
+                  Demander un devis pour ce service <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+              <div className={`lg:col-span-5 ${i % 2 ? 'lg:order-1' : ''}`}>
+                <div className="rounded-3xl bg-nuit/80 border border-white/10 p-6 space-y-1">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-3 mb-2 border-b border-white/10">
+                    <span>Standard de livraison PndTech</span><BadgeCheck className="w-4 h-4 text-menthe" />
+                  </div>
+                  {standard.map(([k, v]) => (
+                    <div key={k} className="flex justify-between gap-4 py-2.5 border-b border-white/5 last:border-0 text-sm">
+                      <span className="text-slate-500">{k}</span><span className="text-emerald-300 font-mono text-xs sm:text-sm text-right">{v}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-
-              <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-b border-slate-800 pb-3">
-                  <span>PndTech Delivery Standard</span>
-                  <Sparkles className="w-4 h-4 text-teal-400" />
-                </div>
-                <div className="space-y-3 text-xs text-slate-300">
-                  <div className="flex justify-between py-1 border-b border-slate-800/60">
-                    <span className="text-slate-500">Qualité du code :</span>
-                    <span className="text-emerald-400 font-mono">Clean Code & Tests</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-slate-800/60">
-                    <span className="text-slate-500">Sécurité :</span>
-                    <span className="text-emerald-400 font-mono">Chiffrement & SSL/TLS</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-slate-800/60">
-                    <span className="text-slate-500">Compatibilité :</span>
-                    <span className="text-emerald-400 font-mono">Mobile & Desktop Responsive</span>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-slate-500">Garantie :</span>
-                    <span className="text-emerald-400 font-mono">Support & Corrections inclus</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </article>
           )
         })}
       </section>
 
-      {/* Méthodologie */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 text-teal-400 font-mono text-xs uppercase">
-            <Workflow className="w-4 h-4" />
-            <span>Notre Processus</span>
+      <section className="motif-tisse text-nuit py-20 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TitreSection clair etiquette="Notre processus" icone={Workflow} titre="Comment nous travaillons ensemble"
+            texte="Une démarche claire, transparente et structurée pour garantir le succès de votre projet." />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {etapes.map((e, i) => (
+              <div key={e.num} className="revele relative rounded-3xl bg-white border border-slate-200 p-6 space-y-3 overflow-hidden" style={{ transitionDelay: `${i * 70}ms` }}>
+                <span className="absolute -right-2 -top-4 text-7xl font-extrabold font-heading text-soleil/10">{e.num}</span>
+                <span className="relative inline-flex w-10 h-10 rounded-xl bg-nuit text-ambre items-center justify-center font-mono font-bold text-sm">{e.num}</span>
+                <h3 className="relative text-lg font-bold">{e.title}</h3>
+                <p className="relative text-slate-600 text-sm leading-relaxed">{e.desc}</p>
+              </div>
+            ))}
           </div>
-          <h2 className="text-3xl font-extrabold text-white font-heading">
-            Comment nous travaillons ensemble
-          </h2>
-          <p className="text-slate-400 text-sm">
-            Une démarche claire, transparente et structurée pour garantir le succès de votre projet.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {processSteps.map((step, idx) => (
-            <div key={idx} className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 relative">
-              <span className="text-3xl font-black text-amber-500/40 font-mono">{step.num}</span>
-              <h3 className="text-lg font-bold text-white font-heading">{step.title}</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">{step.desc}</p>
-            </div>
-          ))}
         </div>
       </section>
 
+      <BandeauAppel titre="Un besoin précis ? Parlons-en." texte="Session de cadrage gratuite de 30 minutes pour clarifier l’architecture, la faisabilité et le coût." />
     </div>
   )
 }

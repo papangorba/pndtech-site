@@ -1,102 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --color-pnd-dark: #0B132B;
-  --color-pnd-navy: #152238;
-  --color-pnd-terracotta: #D96B27;
-  --color-pnd-amber: #F59E0B;
-  --color-pnd-teal: #0D9488;
-  --color-pnd-emerald: #10B981;
-  --color-pnd-bg: #F8FAFC;
-  --color-pnd-surface: #FFFFFF;
-  --color-pnd-border: #E2E8F0;
-  --color-pnd-text: #0F172A;
-  --color-pnd-muted: #64748B;
-}
-
 @theme {
-  --color-pnd-dark: #0B132B;
-  --color-pnd-navy: #152238;
-  --color-pnd-terracotta: #D96B27;
-  --color-pnd-amber: #F59E0B;
-  --color-pnd-teal: #0D9488;
-  --color-pnd-emerald: #10B981;
-  --color-pnd-bg: #F8FAFC;
-  --color-pnd-surface: #FFFFFF;
-  --color-pnd-border: #E2E8F0;
-  --color-pnd-text: #0F172A;
-  --color-pnd-muted: #64748B;
+  --color-nuit: #070B1A;
+  --color-encre: #0E1530;
+  --color-ardoise: #17203F;
+  --color-soleil: #FF8A1F;
+  --color-ambre: #FFB547;
+  --color-bleu: #2F6BFF;
+  --color-menthe: #2DD4BF;
+  --color-sable: #FBF6EE;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-}
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   margin: 0;
-  padding: 0;
-  font-family: 'Inter', sans-serif;
-  background-color: #0B132B;
+  font-family: var(--font-sans);
+  background-color: #070B1A;
   color: #F8FAFC;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.02em; }
+
+/* Texte dégradé soleil couchant */
+.texte-soleil {
+  background: linear-gradient(100deg, #FFB547 0%, #FF8A1F 45%, #FF5E3A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.texte-bleu {
+  background: linear-gradient(100deg, #7FA6FF 0%, #2F6BFF 60%, #2DD4BF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Section background variations */
-.section-dark {
-  background-color: #0B132B;
-  color: #F8FAFC;
-}
-
-.section-light {
-  background-color: #FFFFFF;
-  color: #0F172A;
-}
-
-.section-soft-light {
-  background-color: #F8FAFC;
-  color: #0F172A;
-}
-
-/* Background patterns with subtle African geometric touch */
-.african-pattern-light {
+/* Grille fine façon plan d'architecte */
+.grille-plan {
   background-image:
-    radial-gradient(rgba(217, 107, 39, 0.1) 1.5px, transparent 1.5px),
-    radial-gradient(rgba(11, 19, 43, 0.05) 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
 }
 
-.african-pattern-dark {
+/* Motif tissé (inspiré des pagnes tissés) pour les fonds clairs */
+.motif-tisse {
+  background-color: #FBF6EE;
   background-image:
-    radial-gradient(rgba(217, 107, 39, 0.15) 1.5px, transparent 1.5px),
-    radial-gradient(rgba(13, 148, 136, 0.1) 1.5px, transparent 1.5px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
+    repeating-linear-gradient(45deg, rgba(255, 138, 31, 0.06) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(-45deg, rgba(47, 107, 255, 0.05) 0 2px, transparent 2px 22px);
 }
 
-.glow-orange {
-  box-shadow: 0 0 40px -10px rgba(217, 107, 39, 0.3);
+/* Bande décorative tissée */
+.bande-tissee {
+  height: 10px;
+  background: repeating-linear-gradient(90deg,
+    #FF8A1F 0 28px, #070B1A 28px 34px, #2F6BFF 34px 62px, #070B1A 62px 68px,
+    #FFB547 68px 96px, #070B1A 96px 102px, #2DD4BF 102px 130px, #070B1A 130px 136px);
 }
 
-.glow-teal {
-  box-shadow: 0 0 40px -10px rgba(13, 148, 136, 0.3);
+/* Carte vitrée sombre */
+.vitre {
+  background: linear-gradient(180deg, rgba(23, 32, 63, 0.75), rgba(14, 21, 48, 0.75));
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(10px);
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+/* Bordure lumineuse au survol */
+.carte-lumiere { position: relative; isolation: isolate; }
+.carte-lumiere::before {
+  content: "";
+  position: absolute; inset: -1px; border-radius: inherit; z-index: -1;
+  background: transparent;
+  transition: background .35s ease;
+}
+.carte-lumiere:hover::before {
+  background: linear-gradient(135deg, rgba(255, 138, 31, 0.55), rgba(47, 107, 255, 0.45));
 }
 
-.glass-card-dark {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Apparition au défilement */
+.revele { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.revele.visible { opacity: 1; transform: none; }
+
+/* Défilement continu des technologies */
+@keyframes defile { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.defile { animation: defile 38s linear infinite; }
+.defile:hover { animation-play-state: paused; }
+
+/* Petits mouvements */
+@keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.flotte { animation: flotte 6s ease-in-out infinite; }
+.flotte-lent { animation: flotte 8s ease-in-out infinite; animation-delay: -3s; }
+
+@keyframes pulse-anneau { 0% { transform: scale(.8); opacity: .7; } 100% { transform: scale(2.2); opacity: 0; } }
+.anneau { animation: pulse-anneau 2.4s ease-out infinite; }
+
+@keyframes curseur { 50% { opacity: 0; } }
+.curseur { animation: curseur 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .defile, .flotte, .flotte-lent, .anneau, .curseur { animation: none; }
+  .revele { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
 }
